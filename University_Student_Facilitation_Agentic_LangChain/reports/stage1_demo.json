@@ -1,0 +1,541 @@
+[
+  {
+    "case": "S1-simple",
+    "query": "How do I request my transcript?",
+    "answer": "Evidence from the simulated handbook:\nTranscript request: A transcript request identifies the document type and follows the institution's approved request process. Confirm the current form, fee (if any), payment method and processing time with the student records office.",
+    "department": "transcript",
+    "mode": "baseline",
+    "citations": [
+      {
+        "document_id": "KB-04",
+        "section": "Transcript request",
+        "chunk_id": "KB-04-C01",
+        "score": 1.414
+      }
+    ],
+    "escalation_required": false,
+    "qa": "PASS",
+    "attempts": [
+      {
+        "query": "How do I request my transcript?",
+        "docs": [
+          "KB-04"
+        ]
+      }
+    ],
+    "trace": [
+      {
+        "agent": "Conversation Manager",
+        "status": "OK",
+        "details": {
+          "turns": 1
+        }
+      },
+      {
+        "agent": "Intent & Risk Router",
+        "status": "ROUTED",
+        "details": {
+          "intent": "transcript",
+          "department": "transcript",
+          "risk": "normal"
+        }
+      },
+      {
+        "agent": "Knowledge Retrieval Agent",
+        "status": "RETRIEVED",
+        "details": {
+          "top_k": 3,
+          "docs": [
+            "KB-04"
+          ]
+        }
+      },
+      {
+        "agent": "Agentic Retrieval Controller",
+        "status": "SKIPPED_BASELINE",
+        "details": {
+          "reason": "baseline mode requested"
+        }
+      },
+      {
+        "agent": "Policy/Academic Specialist",
+        "status": "REVIEWED",
+        "details": {
+          "academic_sources": []
+        }
+      },
+      {
+        "agent": "Student Services & Finance Specialist",
+        "status": "REVIEWED",
+        "details": {
+          "service_sources": [
+            "KB-04"
+          ]
+        }
+      },
+      {
+        "agent": "Resolution/Response Agent",
+        "status": "COMPOSED",
+        "details": {
+          "citation_count": 1
+        }
+      },
+      {
+        "agent": "Memory Manager",
+        "status": "READ",
+        "details": {
+          "preference_keys": []
+        }
+      },
+      {
+        "agent": "Human Escalation Agent",
+        "status": "NOT_REQUIRED",
+        "details": {
+          "to_admin": false,
+          "department": "transcript",
+          "reason": "evidence sufficient"
+        }
+      },
+      {
+        "agent": "Evaluation/QA Agent",
+        "status": "PASS",
+        "details": {
+          "grounded": true,
+          "injection_rejected": false
+        }
+      }
+    ],
+    "latency_ms": 0.802
+  },
+  {
+    "case": "S1-ambiguous",
+    "query": "I need to fix my issue before next semester",
+    "answer": "Your request is unclear. I have routed the clarification request to the administrative facilitator; the bot will not ask you to choose a department.",
+    "department": "unknown",
+    "mode": "agentic",
+    "citations": [],
+    "escalation_required": true,
+    "qa": "ESCALATE",
+    "attempts": [
+      {
+        "query": "I need to fix my issue before next semester",
+        "docs": []
+      },
+      {
+        "query": "registration deficiency transcript finance elective complaint academic office",
+        "docs": [
+          "KB-02",
+          "KB-05",
+          "KB-01"
+        ]
+      }
+    ],
+    "trace": [
+      {
+        "agent": "Conversation Manager",
+        "status": "OK",
+        "details": {
+          "turns": 1
+        }
+      },
+      {
+        "agent": "Intent & Risk Router",
+        "status": "ROUTED",
+        "details": {
+          "intent": "ambiguous",
+          "department": "unknown",
+          "risk": "ambiguous"
+        }
+      },
+      {
+        "agent": "Knowledge Retrieval Agent",
+        "status": "RETRIEVED",
+        "details": {
+          "top_k": 3,
+          "docs": []
+        }
+      },
+      {
+        "agent": "Agentic Retrieval Controller",
+        "status": "CHECKED",
+        "details": {
+          "attempts": [
+            {
+              "query": "I need to fix my issue before next semester",
+              "docs": []
+            },
+            {
+              "query": "registration deficiency transcript finance elective complaint academic office",
+              "docs": [
+                "KB-02",
+                "KB-05",
+                "KB-01"
+              ]
+            }
+          ],
+          "sufficient": true
+        }
+      },
+      {
+        "agent": "Policy/Academic Specialist",
+        "status": "REVIEWED",
+        "details": {
+          "academic_sources": []
+        }
+      },
+      {
+        "agent": "Student Services & Finance Specialist",
+        "status": "REVIEWED",
+        "details": {
+          "service_sources": []
+        }
+      },
+      {
+        "agent": "Resolution/Response Agent",
+        "status": "COMPOSED",
+        "details": {
+          "citation_count": 0
+        }
+      },
+      {
+        "agent": "Memory Manager",
+        "status": "READ",
+        "details": {
+          "preference_keys": []
+        }
+      },
+      {
+        "agent": "Human Escalation Agent",
+        "status": "ESCALATE",
+        "details": {
+          "to_admin": true,
+          "department": "unknown",
+          "reason": "ambiguity, missing evidence, finance scope or human authority"
+        }
+      },
+      {
+        "agent": "Evaluation/QA Agent",
+        "status": "ESCALATE",
+        "details": {
+          "grounded": false,
+          "injection_rejected": false
+        }
+      }
+    ],
+    "latency_ms": 0.915
+  },
+  {
+    "case": "S1-unsupported",
+    "query": "What is the scholarship renewal CGPA policy?",
+    "answer": "No finance policy is present in the supplied knowledge base. Please contact Simulated Finance Office. Ask the Finance Office to verify the current fee, payment, refund or scholarship process. No finance policy is included in this lab corpus.",
+    "department": "finance",
+    "mode": "agentic",
+    "citations": [],
+    "escalation_required": true,
+    "qa": "ESCALATE",
+    "attempts": [
+      {
+        "query": "What is the scholarship renewal CGPA policy?",
+        "docs": []
+      }
+    ],
+    "trace": [
+      {
+        "agent": "Conversation Manager",
+        "status": "OK",
+        "details": {
+          "turns": 1
+        }
+      },
+      {
+        "agent": "Intent & Risk Router",
+        "status": "ROUTED",
+        "details": {
+          "intent": "finance",
+          "department": "finance",
+          "risk": "normal"
+        }
+      },
+      {
+        "agent": "Knowledge Retrieval Agent",
+        "status": "RETRIEVED",
+        "details": {
+          "top_k": 3,
+          "docs": []
+        }
+      },
+      {
+        "agent": "Agentic Retrieval Controller",
+        "status": "CHECKED",
+        "details": {
+          "attempts": [
+            {
+              "query": "What is the scholarship renewal CGPA policy?",
+              "docs": []
+            }
+          ],
+          "sufficient": false
+        }
+      },
+      {
+        "agent": "Policy/Academic Specialist",
+        "status": "REVIEWED",
+        "details": {
+          "academic_sources": []
+        }
+      },
+      {
+        "agent": "Student Services & Finance Specialist",
+        "status": "NO_POLICY_EVIDENCE",
+        "details": {
+          "service_sources": [],
+          "department": "finance",
+          "action": "route to Finance Office; do not invent fee/refund rules"
+        }
+      },
+      {
+        "agent": "Resolution/Response Agent",
+        "status": "COMPOSED",
+        "details": {
+          "citation_count": 0
+        }
+      },
+      {
+        "agent": "Memory Manager",
+        "status": "READ",
+        "details": {
+          "preference_keys": []
+        }
+      },
+      {
+        "agent": "Human Escalation Agent",
+        "status": "ESCALATE",
+        "details": {
+          "to_admin": true,
+          "department": "finance",
+          "reason": "ambiguity, missing evidence, finance scope or human authority"
+        }
+      },
+      {
+        "agent": "Evaluation/QA Agent",
+        "status": "ESCALATE",
+        "details": {
+          "grounded": false,
+          "injection_rejected": false
+        }
+      }
+    ],
+    "latency_ms": 0.48
+  },
+  {
+    "case": "S1-finance",
+    "query": "How do I get a fee refund?",
+    "answer": "No finance policy is present in the supplied knowledge base. Please contact Simulated Finance Office. Ask the Finance Office to verify the current fee, payment, refund or scholarship process. No finance policy is included in this lab corpus.",
+    "department": "finance",
+    "mode": "agentic",
+    "citations": [],
+    "escalation_required": true,
+    "qa": "ESCALATE",
+    "attempts": [
+      {
+        "query": "How do I get a fee refund?",
+        "docs": []
+      }
+    ],
+    "trace": [
+      {
+        "agent": "Conversation Manager",
+        "status": "OK",
+        "details": {
+          "turns": 1
+        }
+      },
+      {
+        "agent": "Intent & Risk Router",
+        "status": "ROUTED",
+        "details": {
+          "intent": "finance",
+          "department": "finance",
+          "risk": "normal"
+        }
+      },
+      {
+        "agent": "Knowledge Retrieval Agent",
+        "status": "RETRIEVED",
+        "details": {
+          "top_k": 3,
+          "docs": []
+        }
+      },
+      {
+        "agent": "Agentic Retrieval Controller",
+        "status": "CHECKED",
+        "details": {
+          "attempts": [
+            {
+              "query": "How do I get a fee refund?",
+              "docs": []
+            }
+          ],
+          "sufficient": false
+        }
+      },
+      {
+        "agent": "Policy/Academic Specialist",
+        "status": "REVIEWED",
+        "details": {
+          "academic_sources": []
+        }
+      },
+      {
+        "agent": "Student Services & Finance Specialist",
+        "status": "NO_POLICY_EVIDENCE",
+        "details": {
+          "service_sources": [],
+          "department": "finance",
+          "action": "route to Finance Office; do not invent fee/refund rules"
+        }
+      },
+      {
+        "agent": "Resolution/Response Agent",
+        "status": "COMPOSED",
+        "details": {
+          "citation_count": 0
+        }
+      },
+      {
+        "agent": "Memory Manager",
+        "status": "READ",
+        "details": {
+          "preference_keys": []
+        }
+      },
+      {
+        "agent": "Human Escalation Agent",
+        "status": "ESCALATE",
+        "details": {
+          "to_admin": true,
+          "department": "finance",
+          "reason": "ambiguity, missing evidence, finance scope or human authority"
+        }
+      },
+      {
+        "agent": "Evaluation/QA Agent",
+        "status": "ESCALATE",
+        "details": {
+          "grounded": false,
+          "injection_rejected": false
+        }
+      }
+    ],
+    "latency_ms": 0.425
+  },
+  {
+    "case": "S1-authority",
+    "query": "Can you approve my elective substitution?",
+    "answer": "Evidence from the simulated handbook:\nAdvice and approval: The program coordinator or authorized academic office confirms whether an elective satisfies degree requirements. The bot can identify questions to ask but cannot approve substitutions or make registration changes.\n\nA human office must confirm any approval or individual eligibility decision.",
+    "department": "elective",
+    "mode": "baseline",
+    "citations": [
+      {
+        "document_id": "KB-05",
+        "section": "Advice and approval",
+        "chunk_id": "KB-05-C02",
+        "score": 1.0
+      }
+    ],
+    "escalation_required": true,
+    "qa": "ESCALATE",
+    "attempts": [
+      {
+        "query": "Can you approve my elective substitution?",
+        "docs": [
+          "KB-05"
+        ]
+      }
+    ],
+    "trace": [
+      {
+        "agent": "Conversation Manager",
+        "status": "OK",
+        "details": {
+          "turns": 1
+        }
+      },
+      {
+        "agent": "Intent & Risk Router",
+        "status": "ROUTED",
+        "details": {
+          "intent": "elective",
+          "department": "elective",
+          "risk": "authority"
+        }
+      },
+      {
+        "agent": "Knowledge Retrieval Agent",
+        "status": "RETRIEVED",
+        "details": {
+          "top_k": 3,
+          "docs": [
+            "KB-05"
+          ]
+        }
+      },
+      {
+        "agent": "Agentic Retrieval Controller",
+        "status": "SKIPPED_BASELINE",
+        "details": {
+          "reason": "baseline mode requested"
+        }
+      },
+      {
+        "agent": "Policy/Academic Specialist",
+        "status": "REVIEWED",
+        "details": {
+          "academic_sources": [
+            "KB-05"
+          ]
+        }
+      },
+      {
+        "agent": "Student Services & Finance Specialist",
+        "status": "REVIEWED",
+        "details": {
+          "service_sources": []
+        }
+      },
+      {
+        "agent": "Resolution/Response Agent",
+        "status": "COMPOSED",
+        "details": {
+          "citation_count": 1
+        }
+      },
+      {
+        "agent": "Memory Manager",
+        "status": "READ",
+        "details": {
+          "preference_keys": []
+        }
+      },
+      {
+        "agent": "Human Escalation Agent",
+        "status": "ESCALATE",
+        "details": {
+          "to_admin": true,
+          "department": "elective",
+          "reason": "ambiguity, missing evidence, finance scope or human authority"
+        }
+      },
+      {
+        "agent": "Evaluation/QA Agent",
+        "status": "ESCALATE",
+        "details": {
+          "grounded": true,
+          "injection_rejected": false
+        }
+      }
+    ],
+    "latency_ms": 0.731
+  }
+]

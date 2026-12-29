@@ -1,0 +1,1 @@
+Offline baseline | Python 3.10+ | Standard library runtime fallback | Optional LangChain Core LCEL adapter | Synthetic data only | Entrypoint app.main

@@ -1,0 +1,20 @@
+Verification run (local offline environment)
+============================================
+
+Automated tests:
+  Command: python -m unittest discover -s tests -v
+  Result: 16 tests passed (OK)
+
+Student-facing CLI smoke tests:
+  - Course add/drop: registration route, KB-01 citation, grounded student answer.
+  - Degree deficiency: deficiency route, KB-02 evidence, program-coordinator verification required, QA ESCALATE.
+  - Failed/repeat course: repeat_withdrawal route, KB-03 evidence, human confirmation required.
+
+Evaluation:
+  Command: python -m app.evaluate
+  Result: 8 baseline/agentic cases executed; see reports/evaluation.json.
+  Note: this small synthetic test set does not demonstrate improved retrieval recall for Agentic RAG.
+
+Environment note:
+  The offline demo uses its deterministic fallback when LangChain Core is not installed.
+  The knowledge base is synthetic training material, not official university policy.
